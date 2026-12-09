@@ -1,7 +1,7 @@
 {
   "name": "skills",
-  "version": "0.4.1",
-  "description": "Sean's engineering method as portable skills: frame, pin, plan, implement, verify, ship \u2014 plus answer, debug, review, and which. Works in Claude Code and Codex.",
+  "version": "0.5.0",
+  "description": "Portable debugging, code review, and verification skills for Claude Code and Codex.",
   "author": {
     "name": "Sean Aguilar",
     "url": "https://github.com/formesean"
@@ -11,7 +11,6 @@
   "license": "MIT",
   "keywords": [
     "workflow",
-    "planning",
     "debugging",
     "code-review",
     "productivity"

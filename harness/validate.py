@@ -7,7 +7,8 @@ import sys
 import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = {'answer', 'debug', 'frame', 'implement', 'pin', 'plan', 'review', 'ship', 'verify', 'which'}
+NAMES = {'debug', 'review', 'verify'}
+ROLE_TOOLS = {'reviewer': 'Read, Grep, Glob', 'verifier': 'Read, Grep, Glob, Bash'}
 
 
 def frontmatter(path):
@@ -53,14 +54,17 @@ def validate(root=ROOT):
     assert marketplace['plugins'][0]['source'] == './'
     assert (root / 'AGENTS.md').read_bytes() == (root / 'CLAUDE.md').read_bytes(), 'guide drift'
     assert (root / 'LICENSE').is_file(), 'license missing'
-    for name in ('explorer', 'reviewer', 'verifier'):
+    assert {p.stem for p in (root / 'agents').glob('*.md')} == ROLE_TOOLS.keys(), 'Claude role inventory drift'
+    assert {p.stem for p in (root / '.codex/agents').glob('*.toml')} == ROLE_TOOLS.keys(), 'Codex role inventory drift'
+    for name, tools in ROLE_TOOLS.items():
         fields, body = frontmatter(root / f'agents/{name}.md')
         cfg = tomllib.loads((root / f'.codex/agents/{name}.toml').read_text())
         assert fields['name'] == cfg['name'] == name
         assert fields['description'] == cfg['description']
         assert body.strip() == cfg['developer_instructions'].strip(), 'role drift'
-        if name != 'verifier':
-            assert fields['tools'] == 'Read, Grep, Glob'
+        assert fields['tools'] == tools, f'{name}: Claude tool permissions drift'
+    cases = json.loads((root / 'evals/cases.json').read_text(encoding='utf-8'))
+    assert all(case['skill'] is None or case['skill'] in NAMES for case in cases), 'unknown evaluation skill'
     print(json.dumps({'status': 'PASS', 'skills': sizes, 'total_skill_bytes': sum(x['bytes'] for x in sizes.values())}, indent=2))
 
 

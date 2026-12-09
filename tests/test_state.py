@@ -90,12 +90,19 @@ class CheckpointTests(unittest.TestCase):
         self.git('checkout', '-qb', 'other')
         self.assertEqual(state.resume(self.repo, 'task')['freshness'], 'STALE')
 
-    def test_path_escape_and_symlink_rejected(self):
+    def test_path_escape_rejected(self):
         for task in ('../escape', '/tmp/escape', '', 'UPPER'):
             with self.assertRaises(ValueError):
                 state.save(self.repo, task, self.data, 0)
+
+    def test_checkpoint_symlink_rejected(self):
         path = state.target(self.repo, 'linked')
-        path.symlink_to(self.repo / 'code.txt')
+        try:
+            path.symlink_to(self.repo / 'code.txt')
+        except OSError as exc:
+            if os.name == 'nt' and exc.winerror == 1314:
+                self.skipTest('Windows host lacks symlink creation privilege')
+            raise
         with self.assertRaises(ValueError):
             state.save(self.repo, 'linked', self.data, 0)
         self.assertEqual((self.repo / 'code.txt').read_text(), 'original\n')
@@ -204,7 +211,7 @@ class CheckpointTests(unittest.TestCase):
 
     def test_cli_oversized_and_malformed_input_fail(self):
         for raw in (b'{broken', b' ' * (state.MAX_BYTES + 1)):
-            result = subprocess.run(['python', str(Path(state.__file__)), '--repo', str(self.repo),
+            result = subprocess.run([sys.executable, state.__file__, '--repo', str(self.repo),
                                      'save', 'task', '--expected-revision', '0'], input=raw, capture_output=True)
             self.assertEqual(result.returncode, 1)
             self.assertEqual(result.stdout, b'')

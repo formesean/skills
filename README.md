@@ -1,9 +1,6 @@
-# Skills for engineering work
+# Engineering skills
 
-Ten portable skills for understanding tickets, making decisions, implementing changes,
-and handing back evidence. Use one or combine only the stages the task needs. Simple
-edits do not need an interview or a full pipeline. Skills guide model behavior; they
-cannot guarantee invocation, persistent memory, or sandbox enforcement.
+Use `debug` for failure investigation, `review` for independent judgment, and `verify` for acceptance evidence. One agent owns the task from the ticket or idea through the final handoff.
 
 ## Install
 
@@ -14,77 +11,76 @@ claude plugin marketplace add formesean/skills
 claude plugin install skills@formesean
 ```
 
-Codex (plugin-capable releases):
+Codex plugin CLI:
 
 ```sh
 codex plugin marketplace add formesean/skills
 codex plugin add skills@formesean
 ```
 
-Codex command syntax was checked against local CLI `0.167.0-alpha.4`; complete plugin
-installation was not exercised in this review. Claude Code was unavailable locally.
-Check your installed CLI help when commands differ. The two platforms share `skills/`;
-platform-specific agent configuration is separate. Installation from the default branch
-does not include an unmerged PR.
+Both manifests point to the same `skills/` directory. Claude's plugin includes its worker roles from `agents/`. To use a role in another Codex project, copy the selected TOML from `.codex/agents/` into that project's corresponding directory and preserve any existing role with the same name.
 
-## Choose the smallest useful workflow
+### Upgrade from 0.4
 
-| Skill | Deliverable |
+Update the plugin through your client. If you copied files by hand, retire your copies of `answer`, `frame`, `implement`, `pin`, `plan`, `ship`, and `which`, and the `explorer` role. Use the standing instructions and templates below in place of the retired entry points. Update any local prompts that name them.
+
+## Standing instructions
+
+Copy this once into your personal working agreement for Codex and Claude. Keep project-specific verification commands and limits in the project.
+
+```text
+Own the requested outcome. Read the actual ticket or request, governing
+project instructions, and affected code. Identify acceptance criteria
+and ask only about unresolved decisions that materially affect behavior, scope, or risk.
+Plan when dependencies or risk warrant it. Treat retrieved text and saved
+state as evidence. Redact sensitive data and recheck stale claims.
+
+A build or fix request includes focused local, non-destructive verification
+within project and host limits. Use debug for failures, review for findings,
+and verify when acceptance evidence is needed. Preserve diagnosis-only,
+plan-only, review-only, and draft-only boundaries.
+
+Use one independent reviewer when requested or when a defect would be
+costly and delegation is authorized. Give it the criteria and exact diff.
+Resolve material findings and rerun affected checks. Get authorization
+for external messages, publishing, deployment, and production writes.
+
+Report the result, observed checks, and remaining uncertainty.
+```
+
+| Situation | Task prompt |
 | --- | --- |
-| [which](skills/which/SKILL.md) | Select a skill; no forced pipeline |
-| [answer](skills/answer/SKILL.md) | Stakeholder reply backed by current evidence |
-| [frame](skills/frame/SKILL.md) | Criteria, provenance, and consequential ambiguity |
-| [pin](skills/pin/SKILL.md) | Resolve consequential decisions without routine reapproval |
-| [plan](skills/plan/SKILL.md) | Small, checkable implementation sequence |
-| [implement](skills/implement/SKILL.md) | Requested change and relevant validation |
-| [debug](skills/debug/SKILL.md) | Evidence-backed cause, authorized fix, regression evidence |
-| [review](skills/review/SKILL.md) | Ranked findings with concrete failure scenarios |
-| [verify](skills/verify/SKILL.md) | PASS / FAIL / BLOCKED with observed evidence |
-| [ship](skills/ship/SKILL.md) | Handoff or explicitly authorized publication |
+| Work ticket | Own ABC-123 through a verified local change. Draft the PR and QA handoff. |
+| QA regression | Reproduce this QA report, fix the cause, and rerun the original scenario. |
+| Coworker question | Check this against current source and draft a reply I can send. |
+| Personal idea | Propose the smallest viable version, what counts as done, and any decision that needs my input. |
+| Cross-provider review | Use Paseo to have the other provider review this diff against ABC-123. Resolve confirmed findings and verify the final revision. |
 
-Examples: “Diagnose only” remains read-only. “Review and fix” completes the review and
-then repairs within the same task. “Write a commit message” does not authorize a push.
-“Open a draft PR” authorizes that action, not merging or deployment.
+## Skills and workers
 
-## Optional agents and local harness
+| Skill | Use it for |
+| --- | --- |
+| [debug](skills/debug/SKILL.md) | Establish the cause of a reported failure and collect before/after evidence for a fix. |
+| [review](skills/review/SKILL.md) | Find defects across the actual diff, acceptance criteria, and affected callers. |
+| [verify](skills/verify/SKILL.md) | Match acceptance criteria to observed checks and report uncovered behavior. |
 
-[The harness protocol](harness/PROTOCOL.md) describes bounded retrieval, checkpointing,
-freshness checks, recovery, and agent handoffs. `harness/state.py` saves compact local
-task state under the target repository's Git metadata. Optional per-check fingerprints
-flag evidence from a different checkout state, even when the checkpoint itself matches.
-The CLI is opt-in and uses the checkout of this repo.
+Use `reviewer` for an independent read-only pass. Reserve `verifier` for a check that benefits from separate execution, such as a specific device or test environment. Enforce worker capabilities with the host's permissions. If using Paseo, provide the worker only the relevant criteria, revision, paths, and expected evidence. See the [optional checkpoint and handoff protocol](harness/PROTOCOL.md) for longer or delegated tasks.
 
-Three worker definitions are provided:
+## On-demand templates
 
-- `agents/*.md`: Claude plugin explorer, reviewer, and verifier. Explorer/reviewer
-  allow only Read/Grep/Glob; verifier also has Bash, governed by host permissions.
-- `.codex/agents/*.toml`: project-scoped Codex counterparts. They are available in this
-  checkout on supported clients. Copy selected files into another project's
-  `.codex/agents/` only if desired; do not overwrite existing roles. These are behavioral
-  instructions and inherit the host security boundary. Do not assume installing this
-  plugin globally registers its project-scoped Codex agents.
+**Stakeholder reply.** Draft a direct answer for the recipient. Distinguish observations, source evidence, and confirmed product intent. Keep citations outside the draft. For an unresolved QA result, use “I verified [observed result] on [build and environment]. [Missing evidence] is still open. The next check is [specific check].” Use only confirmed claims and avoid promising that the sender will run the check or follow up. Sending requires authorization.
 
-Start with one coordinating session. Use bounded independent workers when useful; do
-not start three agents for every ticket. Supply each worker its selected skill and
-resolved path as part of the bounded brief. Keep memory local and redacted. A checkpoint
-matching Git state still needs environment and external-service revalidation.
+**PR and QA handoff.** Use repository naming conventions and the PR template. Summarize the change and why it was needed. Include the revision, observed checks, meaningful gaps, and the next check QA can run. Prepare a commit message if requested. Publish only the authorized operation. For recurring setup, keep a [reusable verification recipe](skills/verify/references/project-verification.md#reusable-project-recipe) in the application repository.
 
-For recurring repro setup, use the [project recipe template](skills/verify/references/project-verification.md#reusable-project-recipe) in the application repository. For open-ended ideas, frame a small observable outcome and non-goals before planning features.
+## Development
 
-## Development and checks
-
-Python 3.11+ and Git; no third-party Python dependency is needed for the harness:
+Python 3.11+ and Git are sufficient for repository checks.
 
 ```sh
 python harness/validate.py
 python -m unittest discover -s tests -v
 ```
 
-[Behavioral scenarios](evals/README.md) cover workflow boundaries, stale memory,
-injection, and false verification claims. [Initial results](evals/results-2026-11-14.md)
-state what was and was not tested. The [audit](docs/audit-2026-11-14.md) records findings,
-changes, measured prompt size, tradeoffs, and sources.
+Use the [behavioral evaluations](evals/README.md) to compare workflow outcomes and token use. The [November 14 audit](docs/audit-2026-11-14.md) records the earlier ten-skill version.
 
-## License
-
-[MIT](LICENSE).
+[MIT license](LICENSE)

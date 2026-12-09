@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "formesean",
-  "description": "Sean's engineering method as portable skills — one loop from ticket to handoff.",
+  "description": "Sean's shared engineering skills for Claude Code and Codex.",
   "owner": {
     "name": "Sean Aguilar",
     "url": "https://github.com/formesean"
@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "skills",
-      "description": "Frame, pin, plan, implement, verify, ship — plus answer, debug, review, and which. One method, Claude Code and Codex.",
+      "description": "Debug failures, review changes, and verify acceptance criteria.",
       "source": "./",
       "category": "productivity"
     }
