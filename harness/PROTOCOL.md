@@ -1,72 +1,38 @@
 # Task orchestration and memory
 
-This is an opt-in protocol for a human-operated Codex/Claude Code session, plus a
-local checkpoint tool. It is not an autonomous model runner, security sandbox,
-or a replacement for host compaction and permission controls.
+Use this optional protocol when a task needs a worker, a handoff, or a checkpoint.
+The main session owns requirements, integration, and the final report.
 
-## Execute
+## Context and recovery
 
-1. Define the requested outcome and authorization boundary. Pick only needed skills.
-2. Retrieve relevant paths with search; read full governing functions and callers.
-   Keep a source index (path/symbol/revision), not copies of whole files.
-3. Implement and verify in coherent increments. Reuse unchanged observations. Stop
-   repeating a failed approach after two attempts without new evidence; revise the
-   hypothesis or report the blocker. Never retry non-idempotent writes blindly.
-4. Before compaction, handoff, or a long pause, save the compact task state. On resume,
-   read the checkpoint, check freshness, inspect the current diff and cited sources,
-   then continue the next authorized action. Do not replay completed external writes.
-5. Report observed results, uncertainty, and remaining work. Archive/delete completed
-   local checkpoints when no longer needed; retain only useful accepted decisions.
+- Load the relevant skill and only the reference needed for the current step.
+  Keep source pointers and short evidence excerpts in place of whole files or logs.
+- Before a long pause or handoff, save the outcome, criteria, accepted decisions
+  with their rationale, blockers, next authorized action, and check evidence.
+  Replace superseded decisions. Keep credentials, customer records, and
+  transcripts out of the checkpoint.
+- On resume, compare the checkout and each saved check with current inputs.
+  Reread affected source and rerun invalidated checks. Confirm the result of any
+  external action before retrying it. Archive stale state when the task is complete.
 
-## Context budget
+## Workers
 
-Load one selected skill, then only needed references. Do not load all ten skills or
-this entire repository into every task. Start with 100-200 lines around a search
-hit; expand when control flow needs it. Summarize long tool output with exact short
-error excerpts and source pointers. Do not truncate away the evidence for a claim.
+Use `reviewer` for an independent read-only review. Bring in `verifier` for checks
+that need a separate environment or independent execution. The owner handles
+routine investigation and local verification. Use host permissions to enforce
+each worker's access.
 
-The 16 KiB checkpoint cap is an engineering limit, not a model token measurement.
-Save objective, stable criteria, accepted decisions, unresolved blockers, next action,
-and check evidence. Keep each decision with its reason and source pointer; put open
-intent questions in blockers and the smallest authorized continuation in next_action.
-Replace resolved blockers and superseded decisions instead of accumulating history.
-Preserve historical check results as historical until rerun; a new save does not
-refresh old proof. Omit unknown optional check metadata; never infer a past environment
-from the next planned run. No transcripts, hidden reasoning, credentials, customer records,
-or whole logs. Redact before saving; this tool is not a secret scanner.
+For a native worker or Paseo session, send the objective, criteria, base and
+candidate revision as applicable, target checkout, allowed actions, expected
+evidence, and stop condition. Resolve the selected skill path on the worker's
+host before including it. Retain Paseo's host and agent IDs together for
+reconnects. Give the reviewer original evidence so it can form its own judgment.
+The owner integrates fixes and reruns invalidated checks.
 
-Separate task state from long-lived knowledge. Promote a verified reusable decision
-to the project's normal ADR/docs only when useful and within the user's scope. Include
-source, rationale, review date, and an invalidation condition. Replace obsolete facts;
-do not append contradicting memories indefinitely. Repository evidence outranks stale
-notes. Do not create cross-project personal profiles from task data.
-
-## Agents
-
-The main session coordinates and owns requirements, integration, and the final answer.
-Use the explorer for bounded investigation, reviewer for an independent read-only
-pass, and verifier for relevant checks. Delegate only when supported and authorized
-by the host. Default to one agent; add at most two independent workers initially.
-More agents cost tokens and can overload small machines.
-
-Send each worker: objective, selected skill name and resolved SKILL.md path (or
-explicitly none), source revision/paths, constraints, allowed actions, expected
-evidence, and a stop condition. Resolve the path in the worker environment; do not
-assume workers inherit loaded skills. Select review for reviewers, verify for
-verifiers, and only the relevant investigative skill for explorers. A skill does
-not expand the worker's permissions. If unavailable, report the gap and use the
-bounded role instructions without claiming the skill was loaded. Do not send the
-whole conversation. For independent evaluation, hide the diagnosis and expected answer. Assign one writer per
-file; use isolated worktrees for independent edits. The parent checks cited evidence
-and invalidates tests after integration changes. Workers must not recursively delegate,
-publish, or promote memory without authorization. Prompt-only read-only roles are not
-security controls; enforce capabilities with the host sandbox/tool permissions.
-
-Example brief: “Use verify at <resolved path>. Check AC2 on revision <sha> in
-<project path>. Run the existing isolated legacy-row test; do not edit product code
-or contact staging. Return command, exit status, observed dispatch/badge behavior,
-revision/environment, and coverage gaps. Stop after the result or a setup blocker.”
-Replace placeholders before dispatch; send only necessary raw evidence.
+Example brief: “Use verify at <resolved path>. Check AC2 at <revision> in
+<project path>. Run the existing isolated legacy-row test. Keep the work
+read-only and local. Return the command, exit status, observed dispatch and badge
+behavior, environment, and coverage gaps. Stop after the result or a setup blocker.”
 
 ## Checkpoint CLI (Python 3.11+, Git, repository with a commit)
 

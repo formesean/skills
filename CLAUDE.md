@@ -1,19 +1,9 @@
 # Repository guide
 
-This repository distributes ten portable engineering skills and an opt-in local harness.
+This repository ships three portable engineering skills and optional worker roles.
 
-- Edit shared skills in `skills/<name>/SKILL.md`; keep `name` and `description` frontmatter,
-  plus Rules, Method, and Output sections. Descriptions select tasks, not entire pipelines.
-- Keep instructions concise, executable, and evidence-based. Preserve useful boundaries
-  without adding confirmation gates to already authorized work.
-- Read only relevant skills. For multi-session work, use `harness/PROTOCOL.md` and the
-  bounded checkpoint helper. Do not put task logs or credentials in tracked files.
-- Claude plugin roles live in `agents/`; Codex project roles in `.codex/agents/`. Keep
-  role behavior aligned. These are optional workers, not a mandatory multi-agent loop.
-- Bump both plugin manifest versions together for behavior changes. Update routing and
-  README when skill names change. Do not assume host-specific installation is portable.
-- Run `python harness/validate.py` and `python -m unittest discover -s tests -v`.
-  Behavioral edits also need representative fresh-context evaluations from `evals/`.
-  Validation syntax is not proof of model quality. Report platform tests not performed.
-- Keep this guide and `CLAUDE.md` identical. Preserve unrelated changes and use explicit
-  paths when staging. Never merge or deploy without the user's authorization.
+- Keep skill names and descriptions focused. Put conditional detail in linked references. Preserve the Rules, Method, and Output sections.
+- Keep the Claude role in `agents/` aligned with its Codex counterpart in `.codex/agents/`. Keep this guide and `CLAUDE.md` identical.
+- Update the README and both plugin versions when behavior changes. Keep task prompts and stakeholder templates in the README.
+- Run `python harness/validate.py` and `python -m unittest discover -s tests -v`. For behavioral changes, run representative fresh-session cases from `evals/` where supported and report coverage.
+- Use `harness/PROTOCOL.md` for tasks that need a checkpoint or worker handoff. Keep task logs and credentials out of tracked files.
