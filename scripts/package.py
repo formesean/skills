@@ -17,7 +17,7 @@ if sys.argv[1:] and sys.argv[1:] != [f"v{version}"]:
 
 def contents(folder):
     return {p.relative_to(folder).as_posix(): p.read_bytes()
-            for p in sorted(folder.rglob("*")) if p.is_file()}
+            for p in folder.rglob("*") if p.is_file()}
 
 
 def package(provider, stage):
@@ -26,12 +26,14 @@ def package(provider, stage):
         raise SystemExit(f"Incomplete build for {provider}")
     path = stage / f"rugby-{provider}-{version}.zip"
     with ZipFile(path, "w") as archive:
-        for name, data in files.items():
+        for name, data in sorted(files.items()):
             entry = ZipInfo(name)
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, data, compress_type=ZIP_DEFLATED)
     with ZipFile(path) as archive, TemporaryDirectory(prefix="Rugby ü ") as tmp:
+        if archive.namelist() != sorted(files):
+            raise SystemExit(f"Unexpected ZIP entry order for {provider}")
         archive.extractall(tmp)
         if contents(Path(tmp)) != files:
             raise SystemExit(f"Archive verification failed for {provider}")

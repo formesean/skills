@@ -22,6 +22,7 @@ All paths below are relative to the repository root. Braces list separate files 
 | `src/adapters/paseo.md` | Optional instructions for checking available tools, dispatching a bounded request and collecting evidence |
 | `package.json` | Private build metadata, release version and development scripts |
 | `scripts/build.mjs` | Assemble plugins and standalone directories from clean output |
+| `scripts/package.mjs` | Select the host Python command and forward the optional release tag |
 | `scripts/package.py` | Check the tag, archive and extract both standalone packages and write checksums |
 | `docs/STANDALONE.md` | Installation instructions bundled as `INSTALL.md` |
 | `tests/{packages,setup}.test.mjs` | Automated checks for packaging and setup behavior that can be exercised locally |
@@ -96,7 +97,7 @@ Before releasing, check the following.
 
 ## 6. Prepare a release
 
-1. Update `package.json`, run `npm run build` and commit generated output with the source. CI compares the checked-in copies before rebuilding. Use `npm run package` to run the same checks locally. Node.js builds the packages. Python 3.10+ on PATH as `python` creates the ZIPs with its standard library.
+1. Update `package.json`, run `npm run build` and commit generated output with the source. CI compares the checked-in copies before rebuilding. Use `npm run package` to run the same checks locally. Node.js builds the packages. Python 3.10+ creates each ZIP in sorted relative path order using forward slashes.
 2. Review the [scenarios](../tests/scenarios/README.md) and [compatibility checks](COMPATIBILITY.md). Record the reviewed revision and any remaining limitations. For a stable release confirm both authenticated review directions separately.
 3. When authorized to release, push the matching Git tag `v<version>`. The [check workflow](../.github/workflows/check.yml) runs on Linux, Windows and macOS. The [release workflow](../.github/workflows/release.yml) requires these checks, verifies the tag and creates a GitHub draft containing both ZIPs and `SHA256SUMS`.
 4. Check the draft, extracted files and release notes. Publication is a separate manual decision. After release, users can compare each downloaded ZIP with the corresponding digest using `Get-FileHash` in PowerShell or `shasum -a 256` on macOS.
