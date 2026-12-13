@@ -2,22 +2,36 @@
 
 Rugby gives Codex and Claude Code one engineering workflow for tickets, screenshots, QA feedback and new projects. Start with `rugby-mode`. Your current session owns the outcome and can delegate to an investigator, implementer or reviewer.
 
-## Install a native plugin
+## Install from GitHub
 
-Use one distribution per provider. Run these commands on the machine where the agent runs. From a Git checkout of [formesean/skills](https://github.com/formesean/skills), choose your provider. The native plugins are built and checked in.
+Run your provider’s commands from any directory on the agent host. If you use both Windows PowerShell and WSL, install separately in each. With Paseo, check which host runs the agent.
 
-| Provider | Register this checkout | Install Rugby |
-|---|---|---|
-| Codex | `codex plugin marketplace add ./` | `codex plugin add rugby@formesean` |
-| Claude Code | `claude plugin marketplace add ./` | `claude plugin install rugby@formesean` |
+### Codex
 
-On Windows, use native PowerShell or a WSL shell. Run the commands above in the environment that runs your provider. If you use both, register and verify Rugby separately in each. Keep provider settings and paths local to that environment. With Paseo, check which host runs the agent.
+```sh
+codex plugin marketplace add formesean/skills
+codex plugin add rugby@formesean
+```
 
-Keep the checkout available. Open a fresh session. In Codex, select `rugby:setup-rugby` from the skills list. In Claude Code, run `/rugby:setup-rugby`. Repeat for each provider you use.
+### Claude Code
+
+```sh
+claude plugin marketplace add formesean/skills
+claude plugin install rugby@formesean
+```
+
+### Other installation methods
+
+Choose one method per provider.
+
+- **Local checkout** — From the root of your [clone](https://github.com/formesean/skills) (the folder containing this README), use `./` in place of `formesean/skills` in the marketplace command. Run the install command unchanged and keep the checkout available.
+- **Standalone ZIP** — Follow the [standalone instructions](docs/STANDALONE.md) and skip the marketplace commands.
+
+## Set up Rugby
+
+Open a fresh session. In Codex, select `rugby:setup-rugby` from the skills list. In Claude Code, run `/rugby:setup-rugby`. Standalone installs use `setup-rugby`.
 
 Setup checks both skills and the three roles. Codex may need permission to register missing roles in the active Codex home. Claude Code discovers plugin roles directly. No issue tracker, browser or second provider is required.
-
-For a setup without a marketplace, use the matching [standalone ZIP](docs/STANDALONE.md). Skip the plugin commands for that provider.
 
 ## Start a task
 
