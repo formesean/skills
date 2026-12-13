@@ -11,6 +11,8 @@ Use one distribution per provider. Run these commands on the machine where the a
 | Codex | `codex plugin marketplace add ./` | `codex plugin add rugby@formesean` |
 | Claude Code | `claude plugin marketplace add ./` | `claude plugin install rugby@formesean` |
 
+On Windows, use native PowerShell or a WSL shell. Run the commands above in the environment that runs your provider. If you use both, register and verify Rugby separately in each. Keep provider settings and paths local to that environment. With Paseo, check which host runs the agent.
+
 Keep the checkout available. Open a fresh session. In Codex, select `rugby:setup-rugby` from the skills list. In Claude Code, run `/rugby:setup-rugby`. Repeat for each provider you use.
 
 Setup checks both skills and the three roles. Codex may need permission to register missing roles in the active Codex home. Claude Code discovers plugin roles directly. No issue tracker, browser or second provider is required.
@@ -51,6 +53,6 @@ A clear QA recurrence reopens the original defect. Additional features need thei
 
 Use Node.js 20+ for development. No npm install is required. Edit `src/`, run `npm run build`, then `npm test`. Commit the generated plugins and marketplace catalogs with their sources.
 
-Run `npm run package` with Python 3.10+ available as `python` to test, rebuild and verify both ZIPs and write `dist/SHA256SUMS`. Run the [behavioral scenarios](tests/scenarios/README.md) separately. Release tags create a draft for manual review.
+Run `npm run package` to test, rebuild and verify both ZIPs and write `dist/SHA256SUMS`. Packaging requires Python 3.10+ as `python`, with `py -3` as the Windows fallback and `python3` elsewhere. In PowerShell you can use `npm.cmd run package`. In WSL use Linux Node.js and Python. Run the [behavioral scenarios](tests/scenarios/README.md) separately. Release tags create a draft for manual review.
 
 [Architecture and release steps](docs/ARCHITECTURE.md) · [Provider compatibility](docs/COMPATIBILITY.md) · [MIT license](LICENSE)
