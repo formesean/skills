@@ -28,6 +28,23 @@ def frontmatter(path):
     return fields, body
 
 
+def validate_claude_marketplace(root):
+    path = root / '.claude-plugin/marketplace.json'
+    entries = json.loads(path.read_text(encoding='utf-8'))['plugins']
+    if not entries:
+        raise ValueError(f'{path}: missing Rugby plugin')
+    entry = entries[0]
+    source = './plugins/claude-code/rugby'
+    if entry['source'] != source:
+        raise ValueError(f"{path}: expected source {source!r}, got {entry['source']!r}")
+    if entry['name'] != 'rugby':
+        raise ValueError(f"{path}: expected plugin name 'rugby', got {entry['name']!r}")
+    manifest = root / source / '.claude-plugin/plugin.json'
+    name = json.loads(manifest.read_text(encoding='utf-8'))['name']
+    if name != entry['name']:
+        raise ValueError(f"{manifest}: expected marketplace name {entry['name']!r}, got {name!r}")
+
+
 def validate(root=ROOT):
     paths = sorted((root / 'skills').glob('*/SKILL.md'))
     assert {p.parent.name for p in paths} == NAMES, 'skill inventory drift'
@@ -49,9 +66,7 @@ def validate(root=ROOT):
     assert manifests[0]['version'] == manifests[1]['version'], 'version drift'
     for manifest in manifests:
         assert manifest['skills'] == './skills/'
-    marketplace = json.loads((root / '.claude-plugin/marketplace.json').read_text())
-    assert marketplace['plugins'][0]['name'] == manifests[0]['name']
-    assert marketplace['plugins'][0]['source'] == './'
+    validate_claude_marketplace(root)
     assert (root / 'AGENTS.md').read_bytes() == (root / 'CLAUDE.md').read_bytes(), 'guide drift'
     assert (root / 'LICENSE').is_file(), 'license missing'
     assert {p.stem for p in (root / 'agents').glob('*.md')} == ROLE_TOOLS.keys(), 'Claude role inventory drift'
