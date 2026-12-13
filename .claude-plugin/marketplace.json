@@ -1,17 +1,15 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "formesean",
-  "description": "Sean's shared engineering skills for Claude Code and Codex.",
   "owner": {
-    "name": "Sean Aguilar",
-    "url": "https://github.com/formesean"
+    "name": "formesean"
+  },
+  "metadata": {
+    "description": "Investigate, implement and verify software changes with scoped specialist agents."
   },
   "plugins": [
     {
-      "name": "skills",
-      "description": "Debug failures, review changes, and verify acceptance criteria.",
-      "source": "./",
-      "category": "productivity"
+      "name": "rugby",
+      "source": "./plugins/claude-code/rugby"
     }
   ]
 }

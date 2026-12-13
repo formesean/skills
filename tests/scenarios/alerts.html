@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alerts</title>
+<style>
+  body { font: 16px system-ui, sans-serif; margin: 24px; color: #152239; background: #f2f5fa; }
+  h1 { font-size: 22px; }
+  button { font: inherit; padding: 8px 16px; }
+</style>
+<main>
+  <div>
+    <h1>Alerts</h1>
+    <p>Daily email digest</p>
+  </div>
+  <button type="button" aria-pressed="false" aria-keyshortcuts="Alt+A">Enable</button>
+</main>
+<script>
+  const button = document.querySelector('button')
+  button.addEventListener('click', () => {
+    const next = button.getAttribute('aria-pressed') !== 'true'
+    button.setAttribute('aria-pressed', String(next))
+    button.textContent = next ? 'Disable' : 'Enable'
+  })
+  document.addEventListener('keydown', event => {
+    if (event.altKey && event.code === 'KeyA' && !event.repeat) button.click()
+  })
+</script>
+</html>

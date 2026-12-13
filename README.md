@@ -1,70 +1,56 @@
-# Engineering skills
+# Rugby
 
-Use `debug` for failure investigation, `review` for independent judgment, and `verify` for acceptance evidence. One agent owns the task from the ticket or idea through the final handoff.
+Rugby gives Codex and Claude Code one engineering workflow for tickets, screenshots, QA feedback and new projects. Start with `rugby-mode`. Your current session owns the outcome and can delegate to an investigator, implementer or reviewer.
 
-## Install
+## Install a native plugin
 
-Claude Code:
+Use one distribution per provider. Run these commands on the machine where the agent runs. From a Git checkout of [formesean/skills](https://github.com/formesean/skills), choose your provider. The native plugins are built and checked in.
 
-```sh
-claude plugin marketplace add formesean/skills
-claude plugin install skills@formesean
-```
+| Provider | Register this checkout | Install Rugby |
+|---|---|---|
+| Codex | `codex plugin marketplace add ./` | `codex plugin add rugby@formesean` |
+| Claude Code | `claude plugin marketplace add ./` | `claude plugin install rugby@formesean` |
 
-Codex plugin CLI:
+Keep the checkout available. Open a fresh session. In Codex, select `rugby:setup-rugby` from the skills list. In Claude Code, run `/rugby:setup-rugby`. Repeat for each provider you use.
 
-```sh
-codex plugin marketplace add formesean/skills
-codex plugin add skills@formesean
-```
+Setup checks both skills and the three roles. Codex may need permission to register missing roles in the active Codex home. Claude Code discovers plugin roles directly. No issue tracker, browser or second provider is required.
 
-Both manifests use the same `skills/` directory. Claude Code loads the worker roles from its plugin. With ai-devkit, run its Codex installer to make `reviewer` available at user scope. For a standalone Codex setup, put the desired TOML from `.codex/agents/` in `${CODEX_HOME:-$HOME/.codex}/agents/` for all projects, or in a project's `.codex/agents/` for that project. Preserve existing roles with the same name. [ai-devkit installation](https://github.com/formesean/ai-devkit#install)
+For a setup without a marketplace, use the matching [standalone ZIP](docs/STANDALONE.md). Skip the plugin commands for that provider.
 
-### Upgrade from 0.4
+## Start a task
 
-Update the plugin through your client. If you copied files by hand, retire your copies of `answer`, `frame`, `implement`, `pin`, `plan`, `ship`, and `which`, and the `explorer` role. Use the task prompts and templates below in place of the retired entry points. Update any local prompts that name them.
+Select `rugby:rugby-mode` in Codex or run `/rugby:rugby-mode` in Claude Code. Standalone installs use `rugby-mode`. Attach the material you have and describe the outcome.
 
-## Standing instructions
+| Request | What Rugby should do |
+|---|---|
+| “Debug this ticket and propose fixes.” | Reproduce the issue, trace the cause and stop before editing. |
+| “LGTM, implement it.” | Apply the agreed fix and check the failure and neighboring behavior. |
+| “Match this screenshot. Keep the filters.” | Compare the rendered result with the screenshot and exercise existing interactions. |
+| “Review my local changes. Findings only.” | Review the uncommitted change and leave files and Git state alone. |
+| “Let's build an offline reading list.” | Propose a small plan and wait for initial approval. |
 
-With ai-devkit, the installer links its engineering agreement into both clients. It is the source of standing owner instructions for the combined setup. Standalone users can keep their own agreement and use the task prompts below as needed. Keep project-specific verification commands and limits in the project. [Engineering agreement](https://github.com/formesean/ai-devkit/blob/main/codex/AGENTS.md)
+A clear QA recurrence reopens the original defect. Additional features need their own scope. See the [engineering rules](docs/ENGINEERING.md).
 
-## Task prompts
+## Know the defaults
 
-| Situation | Task prompt |
-| --- | --- |
-| Work ticket | Own ABC-123 through a verified local change. Draft the PR and QA handoff. |
-| QA regression | Reproduce this QA report, fix the cause, and rerun the original scenario. |
-| Coworker question | Check this against current source and draft a reply I can send. |
-| Personal idea | Propose the smallest viable version, what counts as done, and any decision that needs my input. |
-| Cross-provider review | Use Paseo to have the other provider review this diff against ABC-123. Resolve confirmed findings and verify the final revision. |
+- Authorized implementation normally includes a local commit. Say “leave changes uncommitted” to opt out.
+- Work and unclassified projects require publishing permission. On a confirmed personal project, verified work can be pushed and opened as a draft PR automatically within your authorization. Rugby stops after opening a PR. Merging, deploying and sending messages require explicit approval.
+- For substantial or risky changes, Rugby prefers a permitted independent review. [Paseo](src/adapters/paseo.md) can connect providers through an existing MCP or CLI setup. On failure, Rugby discloses the fallback. A self-review cannot satisfy mandatory independence.
+- To stay with the active provider, ask setup to set `orchestration` to `native`. To prevent any worker launch, set `delegation` to `disabled`. These instructions rely on the host's actual permissions. See [preferences](docs/SETUP.md).
 
-## Skills and workers
+## Troubleshooting
 
-| Skill | Use it for |
-| --- | --- |
-| [debug](skills/debug/SKILL.md) | Establish the cause of a reported failure and collect before/after evidence for a fix. |
-| [review](skills/review/SKILL.md) | Find defects across the actual diff, acceptance criteria, and affected callers. |
-| [verify](skills/verify/SKILL.md) | Match acceptance criteria to observed checks and report uncovered behavior. |
+| Symptom | Check |
+|---|---|
+| Skill missing or duplicated | Verify the marketplace path, use one installation per provider and open a fresh session. |
+| Codex roles missing | Run setup, check the active `CODEX_HOME/agents/` directory and verify role discovery after reload. Preserve customizations. |
+| Review fails after dispatch | Check sign-in on the execution host and inspect the existing worker ID. A provider marked ready can still fail authentication. |
+| UI verification incomplete | Supply a renderable fixture or preview and the design. Unit tests alone cannot prove visual fidelity. |
 
-Use `reviewer` for an independent read-only pass. In Codex it can inspect the diff and callers with commands such as `git diff`, `git show`, and `rg`. Codex subagents inherit the parent session's sandbox and approvals. Launch a separate review session with `codex --sandbox read-only --ask-for-approval never` and ask that session to delegate to `reviewer` when the host must block file writes. Limit write-capable connected tools through the review host too. Claude's reviewer has a read-only tool allowlist. [Codex subagent permissions](https://developers.openai.com/codex/subagents)
+## Maintain the packages
 
-Reserve `verifier` for a check that benefits from separate execution, such as a specific test environment. If using Paseo, start the reviewing provider with read-only host permissions and give the worker only the relevant criteria, revision, paths, and expected evidence. See the [optional checkpoint and handoff protocol](harness/PROTOCOL.md) for longer or delegated tasks.
+Use Node.js 20+ for development. No npm install is required. Edit `src/`, run `npm run build`, then `npm test`. Commit the generated plugins and marketplace catalogs with their sources.
 
-## On-demand templates
+Run `npm run package` with Python 3.10+ available as `python` to test, rebuild and verify both ZIPs and write `dist/SHA256SUMS`. Run the [behavioral scenarios](tests/scenarios/README.md) separately. Release tags create a draft for manual review.
 
-**Stakeholder reply.** Draft a direct answer for the recipient. Distinguish observations, source evidence, and confirmed product intent. Keep citations outside the draft. For an unresolved QA result, use “I verified [observed result] on [build and environment]. [Missing evidence] is still open. The next check is [specific check].” Use only confirmed claims and avoid promising that the sender will run the check or follow up. Sending requires authorization.
-
-**PR and QA handoff.** Use repository naming conventions and the PR template. Summarize the change and why it was needed. Include the revision, observed checks, meaningful gaps, and the next check QA can run. Prepare a commit message if requested. Publish only the authorized operation. For recurring setup, keep a [reusable verification recipe](skills/verify/references/project-verification.md#reusable-project-recipe) in the application repository.
-
-## Development
-
-Python 3.11+ and Git are sufficient for repository checks.
-
-```sh
-python harness/validate.py
-python -m unittest discover -s tests -v
-```
-
-Use the [behavioral evaluations](evals/README.md) to compare workflow outcomes and token use. The [November 14 audit](docs/audit-2026-11-14.md) records the earlier ten-skill version.
-
-[MIT license](LICENSE)
+[Architecture and release steps](docs/ARCHITECTURE.md) · [Provider compatibility](docs/COMPATIBILITY.md) · [MIT license](LICENSE)

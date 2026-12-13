@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "rugby",
+  "version": "0.1.3",
+  "description": "Investigate, implement and verify software changes with scoped specialist agents.",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/setup-rugby/SKILL.md"
+    }
+  }
+}
