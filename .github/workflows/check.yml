@@ -28,3 +28,37 @@ jobs:
           python-version: "3.12"
       - name: Test the checked-in plugins and verify standalone archives
         run: npm run package
+      - name: Verify Windows PowerShell 5.1 against PowerShell 7
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          $PSVersionTable.PSVersion
+          Copy-Item dist/SHA256SUMS native.sha256
+          npm.cmd run package
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (Compare-Object (Get-Content native.sha256) (Get-Content dist/SHA256SUMS)) {
+            throw 'PowerShell builds differ'
+          }
+          git archive HEAD --output=source.tar
+      - name: Set up WSL 2
+        if: runner.os == 'Windows'
+        uses: Vampire/setup-wsl@4c48163d9f981914dd8caa0fc335fe19cca5bff4 # v7.2.0
+        with:
+          distribution: Debian-13
+          wsl-version: 2
+          additional-packages: nodejs npm python3
+      - name: Verify WSL 2 against native Windows
+        if: runner.os == 'Windows'
+        shell: wsl-bash {0}
+        run: |
+          uname -r | grep -i wsl2
+          export PATH=/usr/bin:/bin
+          work=$(mktemp -d)
+          tar -xf source.tar -C "$work"
+          cp native.sha256 "$work"
+          cd "$work"
+          node --version
+          python3 --version
+          npm run package
+          cd dist
+          sha256sum --check ../native.sha256
