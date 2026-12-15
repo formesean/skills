@@ -73,7 +73,7 @@ Run `npm run package` to test, rebuild and verify both ZIPs and write `dist/SHA2
 
 ## Delivery checks and compatibility
 
-The primary checks comments even on solo fixes and when Git hooks are bypassed. The [delivery procedure](src/skills/rugby-mode/references/delivery.md) covers the staged ai-devkit checker, manual coverage and optional installations. A required checker failure blocks committing. Reviewers report comment coverage and the candidate they inspected.
+The bundled [staged check](src/skills/rugby-mode/scripts/check-staged.mjs) runs the trusted devkit checker, reports the checked base and tree, and fails if either moves during the check. It never creates a commit or installs a Git hook. The primary checks comments even on solo fixes and when Git hooks are bypassed. The [delivery procedure](src/skills/rugby-mode/references/delivery.md) covers the staged ai-devkit checker, manual coverage and optional installations. A required checker failure blocks committing. Reviewers report comment coverage and the candidate they inspected.
 
 The root skills package still supports debug, review and verify with optional reviewer and verifier roles. Rugby builds from src/ and uses its own provider packages and roles. Keep the [checkpoint protocol](harness/PROTOCOL.md) available for interrupted work.
 

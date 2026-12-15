@@ -175,6 +175,10 @@ test('both providers ship the same commit checks and review obligations', t => {
     const dir = join(out, 'dist', id)
     const primary = join(dir, 'skills/rugby-mode')
     assert.match(read(join(primary, 'SKILL.md')), /delivery checks/)
+    const helper = 'skills/rugby-mode/scripts/check-staged.mjs'
+    for (const folder of ['dist/' + id, 'plugins/' + id + '/rugby']) {
+      assert.equal(read(join(out, folder, helper)), read(join(root, 'src', helper)))
+    }
     const delivery = read(join(primary, 'references/delivery.md'))
     for (const term of ['--staged', 'GIT_INDEX_FILE', 'Exit 1', 'Exit 2', 'resolve mutation', 'commit tree']) {
       assert.ok(delivery.includes(term), term)
