@@ -4,6 +4,8 @@ Start from the authorized outcome, assigned area and existing evidence. Consult 
 
 ## Build in increments
 
+Before editing, the primary applies [delegation](../references/delegation.md) to the whole change. Assigned workers stay within their own scope and never delegate.
+
 - Inspect affected contracts, shared consumers and baseline behavior before editing. Capture a visual baseline before substantial UI changes where possible.
 - Reuse existing patterns and [quality guidance](../references/code-quality.md). Keep local refactors proportionate to the change.
 - Use [testing](../references/testing.md) to choose test-first or direct implementation. Validate each meaningful increment.

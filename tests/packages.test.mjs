@@ -190,3 +190,19 @@ test('both providers ship the same commit checks and review obligations', t => {
     }
   }
 })
+
+test('both providers route substantial work to implementers before editing', t => {
+  const out = directory(t)
+  build(out)
+  for (const id of plugins) {
+    for (const folder of ['dist/' + id, 'plugins/' + id + '/rugby']) {
+      const primary = join(out, folder, 'skills/rugby-mode')
+      const skill = read(join(primary, 'SKILL.md'))
+      assert.match(skill, /Before the first edit[^.]*\[delegation\]\(references\/delegation\.md\)/, folder)
+      const delegation = read(join(primary, 'references/delegation.md'))
+      for (const term of ['Dispatch the native Rugby implementer', 'substantial', 'zero launches', 'parallel', 'report why']) {
+        assert.ok(delegation.includes(term), folder + ' missing ' + term)
+      }
+    }
+  }
+})

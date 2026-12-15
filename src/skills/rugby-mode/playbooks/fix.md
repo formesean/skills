@@ -10,6 +10,8 @@ If the cause is uncertain, [investigate](investigate.md). Establish a failing re
 
 ## Correct and recheck
 
+Before editing, the primary applies [delegation](../references/delegation.md) to the whole change. Assigned workers stay within their own scope and never delegate.
+
 - Trace affected consumers before changing shared code. Fix the shared cause when impact is predictable and testable. Exercise representative variants. If impact is uncertain or consequential, workers pause that edit and the primary asks the user before proceeding.
 - Prefer a focused correction. Avoid masking errors, weakening assertions or broadening scope.
 - Rerun the original case under comparable conditions. Check neighboring behavior, including a case that should remain unchanged. Retain a regression test where practical.

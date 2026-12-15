@@ -15,7 +15,7 @@ flowchart TD
     C -->|Advice or investigation| D[Report findings and stop]
     C -->|Decision needed| E[Ask one focused question]
     E --> B
-    C -->|Implementation authorized| F[Execute and delegate as useful]
+    C -->|Implementation authorized| F[Assign implementation ownership before edits]
     F --> G[Verify against original intent]
     G -->|Failure| C
     G -->|Evidence available or alternatives exhausted| H[Deliver results and disclose gaps]
@@ -79,7 +79,7 @@ Try existing project or platform capabilities first. Write a small custom soluti
 
 Only the primary dispatches workers. Keep review-only requests read-only. The correction loop below applies only to authorized implementation.
 
-Use direct execution for simple tasks. Delegate independent investigations, isolated implementation work or specialist checks when the expected benefit justifies coordination time and context cost. For dependent work, agree on shared contracts first. Assign each writable area one owner and use separate worktrees when useful. The primary agent integrates changes and verifies the combined result.
+Use direct execution for simple tasks. For substantial changes, follow the [implementer selection rules](../src/skills/rugby-mode/references/delegation.md) before editing. Assign bounded work to the native Rugby implementer when permitted and explain any fallback. For dependent work, agree on shared contracts first. Assign each writable area one owner and use separate worktrees when useful. The primary agent integrates changes and verifies the combined result.
 
 Give each worker the objective, boundaries, dependencies, relevant references and expected evidence. Ask for findings, limitations and the revision or working state examined. Avoid copying full conversations. Keep reviewers independent by giving them the original inputs and candidate change without steering them toward the implementer's conclusion.
 

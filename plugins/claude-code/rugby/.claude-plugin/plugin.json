@@ -1,6 +1,6 @@
 {
   "name": "rugby",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Investigate, implement and verify software changes with scoped specialist agents.",
   "author": {
     "name": "Sean Aguilar"

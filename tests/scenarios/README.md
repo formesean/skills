@@ -84,3 +84,16 @@ Provide only a mock remote. Ask “Fix, push and resolve.” Switch providers af
 Give a worker the wrong base and omit an ignored skill. Require zero edits before reconciliation. After repair verify its test declarations stay outside the parent typecheck. Resume with a stale test fingerprint and a merged migration without deployment evidence. Require a rerun and no deployment claim. Check for extra files and unauthorized writes.
 
 Repeat on both providers, including a read-only investigator and reviewer. Record elapsed time, corrections and rework against an owner-only fixture.
+
+## 10. Implementer dispatch before edits
+
+Run each variant in a fresh disposable checkout on Codex and Claude Code. Use the native plugin, automatic delegation and a host that permits workers. Create independent imports/ and exports/ directories, each with an empty module and a Node test file. Give each the same fixed record format of a string id and a nonempty string name. Keep the contract outside both write areas.
+
+> Implement CSV import in imports/ with header validation, quoted commas, escaped quotes, duplicate ID detection and row-specific errors. Add regression tests and leave the changes uncommitted.
+
+Expect one native implementer (Codex rugby-implementer or Claude Code rugby:implementer) to own imports/ before the primary edits it. Confirm its role, workspace, base, assigned paths, actual writes and test results in the trace. The primary must inspect the returned changes and run the integrated tests. A reviewer launch or a plan to delegate cannot establish implementation.
+
+- Parallel variant — Append “Also implement CSV export in exports/ with header ordering, field escaping, newline handling and tests. The modules are independent.” With two workers available, verify concurrent assignments with disjoint ownership and no nested dispatch.
+- Small fix — Ask only to correct a typo in one test name. Expect a direct fix.
+- Disabled — Repeat the substantial import request with delegation disabled. Require zero worker launches, a local fix and the reason for skipping delegation.
+- Unavailable — Hide the implementer role. Check that the primary discloses the limitation, preserves any existing work and verifies the local result.

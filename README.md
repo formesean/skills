@@ -49,6 +49,8 @@ A clear QA recurrence reopens the original defect. Additional features need thei
 
 ## Know the defaults
 
+- The primary handles small fixes directly. For substantial work with clear ownership, it assigns a Rugby implementer before editing, even for one cohesive feature. Independent areas can run in parallel. If delegation is unavailable or unsafe, the primary explains why and retains responsibility for delivery.
+
 - Authorized implementation normally includes a local commit. Say “leave changes uncommitted” to opt out.
 - Work and unclassified projects require publishing permission. On a confirmed personal project, verified work can be pushed and opened as a draft PR automatically within your authorization. Rugby stops after opening a PR. Merging, deploying and sending messages require explicit approval.
 - For substantial or risky changes, Rugby prefers a permitted independent review. [Paseo](src/adapters/paseo.md) can connect providers through an existing MCP or CLI setup. On failure, Rugby discloses the fallback. A self-review cannot satisfy mandatory independence.
