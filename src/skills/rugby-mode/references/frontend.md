@@ -15,3 +15,5 @@ Support semantic controls, keyboard navigation, visible focus, accessible names,
 Render and capture the same state, viewport, scale and representative content as the supplied reference. Inspect differences in position, size, spacing, type, color and hierarchy. Exercise interactions, narrow layouts, overflow and long content. Correct unintended discrepancies and recheck affected views.
 
 Include before-and-after images for substantial visual changes or when requested, where available and safe to share. If rendering or the reference is unavailable, state the visual gap and the exact remaining check. Passing component tests alone cannot establish a visual match.
+
+Include entry and exit motion, narrow layouts and keyboard behavior in visible acceptance criteria. Distinguish simulated devices from physical hardware in results.

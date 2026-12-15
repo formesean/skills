@@ -27,13 +27,13 @@ Identify what must change, what must remain and how to prove both. Apply newer f
 
 Before dispatch, project commands or delivery, check `~/.rugby/config.json` and `~/.rugby/projects/` on the host. If preferences exist, use the installed `setup-rugby` reference `references/configuration.md` for key derivation and precedence. Skip setup. Use defaults when absent. If restrictions are unclear, disclose the limitation, launch no workers and keep work local.
 
-Before the first edit, inspect affected consumers and capture relevant baselines. For authorized implementation, read [delivery](references/delivery.md) before editing or changing Git state. Keep investigation, planning and review-only work read-only.
+For every implementation and follow-up fix, apply [code quality](references/code-quality.md) even when working alone. Before the first edit, inspect affected consumers and capture relevant baselines. For authorized implementation, read [delivery](references/delivery.md) before editing or changing Git state. Keep investigation, planning and review-only work read-only.
 
-Apply [code quality](references/code-quality.md), [frontend](references/frontend.md), [backend](references/backend.md) and [testing](references/testing.md) guidance where relevant. Use [handoff](references/handoff.md) for interruptions or transfer.
+Apply [frontend](references/frontend.md), [backend](references/backend.md) and [testing](references/testing.md) guidance where relevant. Use [handoff](references/handoff.md) for interruptions or transfer.
 
-Only the primary dispatches workers. Check [delegation](references/delegation.md) before dispatch. Respect disabled delegation. Integrate and test the candidate. Seek independent review for medium, substantial or risky changes. Disclose fallback. Evaluate findings and recheck corrections.
+Only the primary dispatches workers. Before the first edit on each authorized fix or implementation, apply [delegation](references/delegation.md). Assign substantial, bounded work to the native Rugby implementer when permitted. Respect disabled delegation and explain skipped assignments. Integrate and test the candidate. Seek independent review for medium, substantial or risky changes. Disclose fallback. Return confirmed findings to the assigned implementer for correction and tests. Have the reviewer recheck the corrected candidate before final verification.
 
-[Verify](references/verification.md) the integrated result against the original request. Report evidence, failures and limitations briefly. Keep work local if publishing authority is unclear or material checks are missing unless explicitly authorized for that state. Require explicit approval for sensitive or irreversible actions. After opening a PR, return its link and stop.
+Run the [delivery checks](references/delivery.md) for every commit. Keep Git hooks enabled by default. [Verify](references/verification.md) the integrated result against the original request. Report evidence, failures and limitations briefly. Keep work local if publishing authority is unclear or material checks are missing unless explicitly authorized for that state. Require explicit approval for sensitive or irreversible actions. After opening a PR, return its link and stop.
 
 ## Native roles
 

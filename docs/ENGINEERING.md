@@ -15,7 +15,7 @@ flowchart TD
     C -->|Advice or investigation| D[Report findings and stop]
     C -->|Decision needed| E[Ask one focused question]
     E --> B
-    C -->|Implementation authorized| F[Execute and delegate as useful]
+    C -->|Implementation authorized| F[Assign implementation ownership before edits]
     F --> G[Verify against original intent]
     G -->|Failure| C
     G -->|Evidence available or alternatives exhausted| H[Deliver results and disclose gaps]
@@ -73,13 +73,13 @@ Try existing project or platform capabilities first. Write a small custom soluti
 | Performance | Avoid obvious waste. Measure before and after consequential optimizations under comparable conditions. Profile hot paths, large data operations and constrained devices when warranted. |
 | Documentation | Update affected existing documentation. Prefer clear names, types, boundaries and tests. Avoid redundant prose and new tracking documents in the project. |
 
-**Comment policy.** Default to no new comments. The reviewer checks new comments and existing comments in directly modified functions or components. Flag narration, dead code, workaround explanations and suppressions that conceal defects. Trace a constraint before judging it. Preserve licenses, required directives, public API contracts and justified external constraints or references that code cannot express. The primary owns any comment corrections. File-wide or repository-wide cleanup needs an explicit request.
+**Comment policy.** Default to no new comments. The reviewer checks new comments and existing comments in directly modified functions or components. Flag narration, dead code, workaround explanations and suppressions that conceal defects. Trace a constraint before judging it. Preserve licenses, required directives, public API contracts and justified external constraints or references that code cannot express. The assigned implementer corrects confirmed findings. The primary verifies the result and edits only for solo work or after a safe takeover. File-wide or repository-wide cleanup needs an explicit request.
 
 ## 5. Delegate and reconcile
 
 Only the primary dispatches workers. Keep review-only requests read-only. The correction loop below applies only to authorized implementation.
 
-Use direct execution for simple tasks. Delegate independent investigations, isolated implementation work or specialist checks when the expected benefit justifies coordination time and context cost. For dependent work, agree on shared contracts first. Assign each writable area one owner and use separate worktrees when useful. The primary agent integrates changes and verifies the combined result.
+Use direct execution for simple tasks. For substantial changes, follow the [implementer selection rules](../src/skills/rugby-mode/references/delegation.md) before editing. Assign bounded work to the native Rugby implementer when permitted and explain any fallback. For dependent work, agree on shared contracts first. Assign each writable area one owner and use separate worktrees when useful. The primary agent integrates changes and verifies the combined result.
 
 Give each worker the objective, boundaries, dependencies, relevant references and expected evidence. Ask for findings, limitations and the revision or working state examined. Avoid copying full conversations. Keep reviewers independent by giving them the original inputs and candidate change without steering them toward the implementer's conclusion.
 
@@ -92,9 +92,10 @@ flowchart TD
     E --> C
     C -->|Disputed finding| F[Reproduce or seek independent judgment]
     F --> C
-    C -->|Confirmed defect| G[Primary agent fixes it]
-    G --> H[Recheck affected behavior]
-    H --> C
+    C -->|Confirmed defect| G[Implementation owner corrects and tests]
+    G --> H[Primary verifies corrected candidate]
+    H -->|Reviewed change| E
+    H -->|Solo check| C
     C -->|No unresolved defect| I[Report coverage and gaps]
 ```
 
@@ -157,7 +158,7 @@ Use these examples alongside the [replayable scenarios](../tests/scenarios/READM
 | A small shared layout change affects twelve pages | Trace consumers and check relevant variants. Escalate if the expected impact becomes broad or uncertain. |
 | New personal app with an uncertain storage design | Present options and a plan. Begin implementation after approval. |
 | Worker still sends previously queued notifications | Reproduce the delivery path, check the intended eligibility rule, fix the cause and protect against recurrence. |
-| Reviewer flags a regression and edits nothing | The primary assesses the finding. In authorized implementation, fix confirmed defects and request a targeted recheck. |
+| Reviewer flags a regression and edits nothing | The primary assesses the finding. Return confirmed defects to the assigned implementer and request a targeted reviewer recheck. |
 | Secondary provider unavailable and browser inaccessible | Continue via a fresh reviewer where possible. Report the visual gap even if component tests pass. |
 | A personal draft PR opens and CI later fails | Stop after opening. Wait for the user's next request. |
 | QA reports the same failure after merge | Revisit prior evidence, isolate the missed case, fix it and strengthen verification. Ask before expanding scope. |

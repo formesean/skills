@@ -49,6 +49,8 @@ A clear QA recurrence reopens the original defect. Additional features need thei
 
 ## Know the defaults
 
+- The primary handles small fixes directly. For substantial work with clear ownership, it assigns a Rugby implementer before editing, even for one cohesive feature. Independent areas can run in parallel. If delegation is unavailable or unsafe, the primary explains why and retains responsibility for delivery.
+
 - Authorized implementation normally includes a local commit. Say “leave changes uncommitted” to opt out.
 - Work and unclassified projects require publishing permission. On a confirmed personal project, verified work can be pushed and opened as a draft PR automatically within your authorization. Rugby stops after opening a PR. Merging, deploying and sending messages require explicit approval.
 - For substantial or risky changes, Rugby prefers a permitted independent review. [Paseo](src/adapters/paseo.md) can connect providers through an existing MCP or CLI setup. On failure, Rugby discloses the fallback. A self-review cannot satisfy mandatory independence.
@@ -70,3 +72,13 @@ Use Node.js 20+ for development. No npm install is required. Edit `src/`, run `n
 Run `npm run package` to test, rebuild and verify both ZIPs and write `dist/SHA256SUMS`. Packaging requires Python 3.10+ as `python`, with `py -3` as the Windows fallback and `python3` elsewhere. In PowerShell you can use `npm.cmd run package`. In WSL use Linux Node.js and Python. Run the [behavioral scenarios](tests/scenarios/README.md) separately. Release tags create a draft for manual review.
 
 [Architecture and release steps](docs/ARCHITECTURE.md) · [Provider compatibility](docs/COMPATIBILITY.md) · [MIT license](LICENSE)
+
+## Delivery checks and compatibility
+
+The bundled [staged check](src/skills/rugby-mode/scripts/check-staged.mjs) runs the trusted devkit checker, reports the checked base and tree, and fails if either moves during the check. It never creates a commit or installs a Git hook. The reviewer flags unnecessary comments without editing. The assigned implementer fixes confirmed findings and reruns tests. The primary verifies the corrected snapshot and handles cleanup on solo tasks or after a safe takeover. Git hooks run by default. Skipping one requires an explicit request for that operation. The [delivery procedure](src/skills/rugby-mode/references/delivery.md) covers the staged ai-devkit checker, manual coverage and optional installations. A required checker failure blocks committing. Reviewers report comment coverage and the candidate they inspected.
+
+The root skills package still supports debug, review and verify with optional reviewer and verifier roles. Rugby builds from src/ and uses its own provider packages and roles. Keep the [checkpoint protocol](harness/PROTOCOL.md) available for interrupted work.
+
+**Task prompt** — “Fix the reported defect, test the original failure and nearby behavior, and report the reviewed revision. Keep replies private.”
+
+**Stakeholder template** — “We reproduced [symptom] on [environment]. [Check] passed on [revision]. We still need [evidence] before confirming [remaining outcome].”

@@ -167,3 +167,49 @@ test('Paseo stays on demand and self-contained in every distribution', t => {
     }
   }
 })
+
+test('both providers ship the same commit checks and review obligations', t => {
+  const out = directory(t)
+  build(out)
+  for (const id of plugins) {
+    const dir = join(out, 'dist', id)
+    const primary = join(dir, 'skills/rugby-mode')
+    assert.match(read(join(primary, 'SKILL.md')), /delivery checks/)
+    const helper = 'skills/rugby-mode/scripts/check-staged.mjs'
+    for (const folder of ['dist/' + id, 'plugins/' + id + '/rugby']) {
+      assert.equal(read(join(out, folder, helper)), read(join(root, 'src', helper)))
+    }
+    const delivery = read(join(primary, 'references/delivery.md'))
+    for (const term of ['--staged', 'GIT_INDEX_FILE', 'Exit 1', 'Exit 2', 'resolve mutation', 'commit tree']) {
+      assert.ok(delivery.includes(term), term)
+    }
+    const agents = join(dir, 'agents')
+    for (const [role, term] of [['reviewer', 'comment coverage'], ['implementer', 'actual root']]) {
+      const file = readdirSync(agents).find(name => name.includes(role))
+      assert.ok(read(join(agents, file)).includes(term))
+    }
+  }
+})
+
+test('both providers route substantial work to implementers before editing', t => {
+  const out = directory(t)
+  build(out)
+  for (const id of plugins) {
+    for (const folder of ['dist/' + id, 'plugins/' + id + '/rugby']) {
+      const primary = join(out, folder, 'skills/rugby-mode')
+      const skill = read(join(primary, 'SKILL.md'))
+      assert.match(skill, /Before the first edit[^.]*\[delegation\]\(references\/delegation\.md\)/, folder)
+      const delivery = read(join(primary, 'references/delivery.md'))
+      assert.match(delivery, /Keep Git hooks enabled by default for commits and pushes/)
+      assert.match(delivery, /explicit user request for that specific operation/)
+      assert.doesNotMatch(read(join(primary, 'references/code-quality.md')), /primary owns comment corrections/i)
+      const delegation = read(join(primary, 'references/delegation.md'))
+      assert.match(delegation, /same implementer/)
+      assert.match(delegation, /confirm the worker has stopped/)
+      assert.match(delegation, /read-only reviewer to recheck/)
+      for (const term of ['Dispatch the native Rugby implementer', 'substantial', 'zero launches', 'parallel', 'report why']) {
+        assert.ok(delegation.includes(term), folder + ' missing ' + term)
+      }
+    }
+  }
+})

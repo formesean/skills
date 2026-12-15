@@ -19,3 +19,5 @@ If evidence contradicts the claim, revise the hypothesis and resolve authorized 
 4. **Verified** — Current evidence covers all material requirements and preservation constraints, with no outstanding failures or required checks.
 
 Disclose review fallback separately. Self-review cannot satisfy mandatory independence.
+
+Compare the reviewed tree or full change digest with the integrated result after cleanup and again after commit. Include new files and deletions. Invalidate changed evidence, repeat affected tests and send material corrections for independent recheck. State which content remains unreviewed. Report the actual provider, role, candidate, checks, comment coverage and fallback reason concisely.

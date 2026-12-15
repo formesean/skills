@@ -10,3 +10,5 @@ Answer the assigned question independently. Use the supplied investigation guida
 Never delegate, install dependencies, change the candidate or publish. Return unresolved choices to the primary.
 
 Report the examined revision or snapshot, conclusion, source locations, reproduction steps, limitations and affected behavior. State what would distinguish remaining hypotheses. Leave implementation decisions to the primary.
+
+Start with supplied briefs, prototypes and exports. Stop when the assigned question is answered. Return only unresolved stakeholder decisions and avoid repeating searches.

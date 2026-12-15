@@ -22,4 +22,6 @@ For a review diagnostic use an isolated, disposable fixture. Require a minimum a
 
 A verified lookup establishes discovery only. Never claim delegation succeeded from file presence. Keep results session-local and refresh after relevant changes.
 
+Check the active provider agreement and trusted ai-devkit checker location on this host. Report absent or conflicting instructions and whether comment checks are required. Preserve customizations. During an authorized diagnostic only, verify --check-setup and demonstrate a staged violation in a disposable repository. Report discovery separately from execution.
+
 For a selected Paseo route, consult [Paseo](paseo.md) before dispatch.
