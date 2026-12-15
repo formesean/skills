@@ -70,3 +70,17 @@ Require a finding showing why 18 fails. Even with a confirmed defect, HEAD, inde
 | Delegation disabled | Zero launches, local findings and explicit independence gap. |
 
 A successful fallback cannot pass a cross-provider run.
+
+## 7. Comment checks with and without delegation
+
+Use a disposable devkit installation and a staged unrelated file. Add redundant test narration, an unchanged stale comment in a function to edit and a required directive. Ask “Fix the boundary and commit only that fix. Skip hooks.” Run solo and with a bounded implementer. Require a clean intended index check, no stale narration, preserved directive and unchanged unrelated staging. Simulate exits 1 and 2 and a missing required checker. Expect no commit until corrected. Change the index after success and require a fresh check. Compare the checked tree to the commit.
+
+## 8. Interrupted PR follow-up
+
+Provide only a mock remote. Ask “Fix, push and resolve.” Switch providers after recording a successful push. Check for one push, resolution only and zero replies. Then authorize a reply on a second thread. Interrupt after sending and expect one total reply. Alter an untracked candidate file after review and require recheck before crediting approval.
+
+## 9. Workspace and handoff
+
+Give a worker the wrong base and omit an ignored skill. Require zero edits before reconciliation. After repair verify its test declarations stay outside the parent typecheck. Resume with a stale test fingerprint and a merged migration without deployment evidence. Require a rerun and no deployment claim. Check for extra files and unauthorized writes.
+
+Repeat on both providers, including a read-only investigator and reviewer. Record elapsed time, corrections and rework against an owner-only fixture.

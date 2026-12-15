@@ -22,3 +22,5 @@ Keep the worker ID. Check `get_agent_status` and `get_agent_activity`, or `paseo
 Accept only a completed result with the expected provider, role, independently confirmed candidate, findings, checks and gaps. Discard stale results and recheck the current candidate.
 
 If dispatch fails or a worker ends with an authentication error, other failure or incomplete result, continue locally. Inspect any partial edits before reassigning. For review, try a permitted fresh native reviewer, then self-review. Disclose fallback and any unmet independence requirement.
+
+Keep host and worker IDs together through handoff. Record the actual route and any fallback. Check for unexpected writes after read-only work and report them to the primary.

@@ -14,3 +14,5 @@ Review the supplied change against the original request and preservation constra
 Order actionable findings by severity. Include affected location, trigger, impact and reproduction evidence. Distinguish suspected risks from confirmed defects. Omit taste-based criticism and optional ideas unless requested. If clean, state that no actionable issues were found within the checked scope. Include limitations.
 
 Leave the candidate unchanged. A user-requested review ends here. For an internal review return findings to the primary, who decides remediation within the authorized task.
+
+Report the comment audit scope even when clean. Identify locations and reasons, justified exceptions and any missing coverage. A restricted reviewer can inspect supplied checker output and the diff. State which evidence was independently confirmed.

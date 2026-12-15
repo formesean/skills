@@ -14,3 +14,5 @@ In an investigation-only task, leave the project, Git state and external systems
 4. Separate confirmed causes, hypotheses and unrelated findings. Stop when additional investigation would no longer change the decision.
 
 For a proposal, the primary recommends the smallest maintainable correction, affected consumers and checks for each issue. For an explanation, answer directly. Draft requested replies without sending. Workers return evidence to the primary. In an authorized fix, reuse the evidence instead of requesting another approval.
+
+Read supplied exports before expanding a search. Split only distinct unresolved questions. Omit stakeholder questions already answered by the artifacts.

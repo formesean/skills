@@ -167,3 +167,22 @@ test('Paseo stays on demand and self-contained in every distribution', t => {
     }
   }
 })
+
+test('both providers ship the same commit checks and review obligations', t => {
+  const out = directory(t)
+  build(out)
+  for (const id of plugins) {
+    const dir = join(out, 'dist', id)
+    const primary = join(dir, 'skills/rugby-mode')
+    assert.match(read(join(primary, 'SKILL.md')), /delivery checks/)
+    const delivery = read(join(primary, 'references/delivery.md'))
+    for (const term of ['--staged', 'GIT_INDEX_FILE', 'Exit 1', 'Exit 2', 'resolve mutation', 'commit tree']) {
+      assert.ok(delivery.includes(term), term)
+    }
+    const agents = join(dir, 'agents')
+    for (const [role, term] of [['reviewer', 'comment coverage'], ['implementer', 'actual root']]) {
+      const file = readdirSync(agents).find(name => name.includes(role))
+      assert.ok(read(join(agents, file)).includes(term))
+    }
+  }
+})

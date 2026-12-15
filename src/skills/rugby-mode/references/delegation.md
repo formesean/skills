@@ -23,3 +23,9 @@ For implementation, test the integrated candidate before review. For medium, sub
 Supply the original request and exact candidate without steering conclusions. Exclude unrelated files and secrets. Record the base and a content digest or snapshot covering staged, unstaged and relevant untracked files, including deletions. Have the reviewer independently confirm the same state. Check the provider, role and returned identity. Discard stale evidence and resend the actual change. A matching branch or commit alone cannot prove local changes were reviewed.
 
 Reproduce disputed findings in isolation. Seek another opinion only when useful and permitted. For review, investigation or proposals alone, report findings and stop. Leave files, index and HEAD unchanged. Only when implementation is authorized may the primary fix confirmed in-scope defects. Recheck those fixes, broadening review only when other evidence changed.
+
+## Workspace checks
+
+Before writes, reconcile the worker’s reported checkout root, HEAD, local changes, owned paths and resolved skills and references with the assignment. Stop mismatched work. Supply trusted instructions for ignored skills missing in a worktree. Give shared contracts one owner. Keep temporary worktrees outside parent source scans. Track ownership and inspect activity, changes and unique commits before cleanup. Preserve outstanding work.
+
+Give restricted reviewers the complete scoped diff, identity and checker output. Require read-only permissions where supported. Check unexpected side effects. Report any limits on independent confirmation.

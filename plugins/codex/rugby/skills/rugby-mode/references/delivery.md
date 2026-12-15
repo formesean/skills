@@ -6,9 +6,25 @@ Only the primary changes Git state or publishes. Consult this before the first G
 
 For authorized implementation, inspect the branch, index and working tree before editing. Use an appropriately named branch. Preserve unrelated staged and unstaged changes, including hunks in shared files.
 
-Commit locally unless instructed otherwise. Inspect the exact proposed commit first. Isolate task changes from existing staged work using a path-limited commit for wholly owned files or a temporary index for mixed hunks. If separation is uncertain, pause the commit. Exclude secrets and temporary files. Verify the resulting commit and remaining index. Follow project templates and use Conventional Commits for commits and PR titles unless conventions differ.
+Commit locally unless instructed otherwise. Inspect the exact proposed commit first. Isolate task changes from existing staged work using a temporary index initialized from the intended base for any partial commit. After committing, reconcile only the committed hunks in the original index and preserve unrelated staging. If separation is uncertain, pause the commit. Exclude secrets and temporary files. Verify the resulting commit and remaining index. Follow project templates and use Conventional Commits for commits and PR titles unless conventions differ.
 
 Explain the problem, solution, evidence and material risks. Include appropriate issue references, safe comparison images and focused QA steps.
+
+## Before every commit
+
+The primary applies the [comment policy](code-quality.md) and stages only the intended snapshot. This includes solo work and corrections. Skipping Git hooks does not waive this check.
+
+Resolve the active host agreement and trusted ai-devkit location from installed guidance or the real path of the no-comments skill. Where available, run this on the same index the commit will use, including any temporary GIT_INDEX_FILE.
+
+```sh
+node "<devkit-root>/lint/check-comments.mjs" --staged "<project-directory>"
+```
+
+- Exit 0 covers changed JS/TS lines only. Inspect other formats and existing comments in edited functions manually.
+- Exit 1 requires fixing findings and rerunning. Preserve justified exceptions according to policy.
+- Exit 2 or another execution failure means the check was blocked. If required and missing or blocked, keep the intended changes local and report the blocker. If the checker is optional and absent, review manually and disclose the gap.
+
+Compare HEAD and staged tree IDs before and after checking and immediately before committing. Repeat if either changes. Avoid path arguments that substitute working files for checked blobs. Before publishing, confirm that the commit parent matches the checked HEAD and the commit tree matches the checked tree. Report mismatches and refresh affected checks.
 
 ## Decide before publishing
 
@@ -19,5 +35,9 @@ Check for an existing PR. Confirm the destination, branch, current authorization
 - Any project with a known failure, blocker or material verification gap — keep local unless explicitly authorized to publish that incomplete state.
 
 Require explicit authorization to merge, deploy, force-push a shared branch, send messages, post replies or update issues. Drafting a reply does not authorize sending it.
+
+Check authorization separately for each action and destination, including commit, push, PR creation, reply, thread resolution, merge and deploy. “Fix, push and resolve” permits resolving the requested threads. Keep replies private unless explicitly authorized to send. Never bundle an unrequested reply into a resolve mutation. On resume, inspect live state before retrying.
+
+For PR-wide comment checks, compare the exact proposed content with the confirmed base commit in an isolated clean checkout using the checker without --staged and with the project directory and base revision as arguments. Exclude unrelated pending work.
 
 After opening a PR, return its link and stop. Wait for a new request before monitoring CI or addressing comments. A reopened QA defect never renews prior publishing approval.
