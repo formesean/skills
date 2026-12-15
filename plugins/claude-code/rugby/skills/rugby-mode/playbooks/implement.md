@@ -16,6 +16,6 @@ Before editing, the primary applies [delegation](../references/delegation.md) to
 
 Workers check their own changes, report conflicts, missing evidence and review needs, then return control. Workers never dispatch other agents.
 
-Only the primary integrates contributions, checks the combined diff, [verifies the result](../references/verification.md) and arranges any independent review. [Fix](fix.md) confirmed in-scope defects and repeat affected checks. Leave unrelated issues outside the change.
+Only the primary integrates contributions, checks the combined diff, [verifies the result](../references/verification.md) and arranges any independent review. Return confirmed findings to the assigned implementer for [correction and testing](fix.md), then verify the integrated change again. Leave unrelated issues outside the change.
 
 Apply the [comment policy](../references/code-quality.md) to each correction and return any exceptions. The primary repeats [delivery checks](../references/delivery.md) on the integrated snapshot.

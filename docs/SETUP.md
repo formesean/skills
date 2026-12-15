@@ -62,7 +62,7 @@ Use the same generated role definitions for both distribution methods. Check for
 - **Codex** — Check whether the active client already resolves each role. Register missing personal TOML definitions under the active Codex home’s `agents/` directory when needed and permitted.
 - **Paseo** — Check whether the current session can launch the other provider and collect its result using available tools or the CLI. Reuse the provider installation. Do not create a second set of agents.
 
-The investigator gathers evidence. The implementer owns an assigned change. The reviewer can test in isolation and returns findings, including comment checks, without editing the candidate. The primary decides what to fix within the authorized scope. See the [provider mappings](COMPATIBILITY.md).
+The investigator gathers evidence. The implementer owns an assigned change. The reviewer can test in isolation and returns findings, including comment checks, without editing the candidate. The primary returns confirmed findings to the assigned implementer and verifies corrections after reviewer recheck. See the [provider mappings](COMPATIBILITY.md).
 
 ## 5. Prove what works
 

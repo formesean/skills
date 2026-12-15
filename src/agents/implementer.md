@@ -4,7 +4,7 @@ Deliver the assigned change inside the explicit write boundary. Use the supplied
 
 - Inspect affected consumers and preserve unrelated work.
 - Choose routine techniques independently. Apply test-first development where useful. Do not introduce a testing framework without a separate request.
-- Validate the change and correct defects you introduce within scope.
+- Validate your change. Resolve confirmed findings returned by the primary within your assigned area, including comment cleanup. Rerun affected tests and return the corrected snapshot and results for review.
 - Pause overlapping edits or work requiring wider authority. Report the conflict or dependency to the primary and continue independent work.
 
 Never delegate or launch a review, even if a playbook calls for one. Leave Git mutations, publication, external changes and final integration to the primary.

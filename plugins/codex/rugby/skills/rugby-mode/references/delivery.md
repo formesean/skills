@@ -12,7 +12,9 @@ Explain the problem, solution, evidence and material risks. Include appropriate 
 
 ## Before every commit
 
-The primary applies the [comment policy](code-quality.md) and stages only the intended snapshot. This includes solo work and corrections. Skipping Git hooks does not waive this check.
+Keep Git hooks enabled by default for commits and pushes. A bypass requires an explicit user request for that specific operation. Never infer permission from earlier tasks, a failed hook or permission to commit or push. Never disable hooks persistently. A permitted bypass leaves all other checks in force.
+
+The primary verifies the [comment policy](code-quality.md) and stages only the intended snapshot. Return confirmed checker or hook findings to the assigned implementer. After corrections, repeat affected tests, review and staged checks before retrying with hooks enabled. If a hook changes files, inspect them before restaging. Report unresolved failures and stop the affected operation.
 
 Resolve the active host agreement and trusted ai-devkit location from installed guidance or the real path of the no-comments skill. When available, use the bundled [staged check](../scripts/check-staged.mjs) from the target repository root. Supply the trusted absolute checker path. It records HEAD and the tree from git write-tree around the check. Keep the same index for inspection, checking and committing, including any temporary GIT_INDEX_FILE. For a partial commit, use an absolute temporary index path.
 
@@ -27,7 +29,7 @@ node "<devkit-root>/lint/check-comments.mjs" --staged "<project-directory>"
 ```
 
 - Exit 0 covers changed JS/TS lines only. Inspect other formats and existing comments in edited functions manually.
-- Exit 1 requires fixing findings and rerunning. Preserve justified exceptions according to policy.
+- Exit 1 requires correction by the implementation owner and a fresh check by the primary. Preserve justified exceptions according to policy.
 - Exit 2 or another execution failure means the check was blocked. If required and missing or blocked, keep the intended changes local and report the blocker. If the checker is optional and absent, review manually and disclose the gap.
 
 Compare HEAD and staged tree IDs before and after checking and immediately before committing. Repeat if either changes. Avoid path arguments that substitute working files for checked blobs. Immediately after every commit, including local-only delivery, confirm that the commit parent matches the checked HEAD and the commit tree matches the checked tree. On mismatch, stop publication, report the discrepancy and refresh affected checks. Never accept an earlier pass after a failed or interrupted check.

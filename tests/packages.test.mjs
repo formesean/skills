@@ -199,7 +199,14 @@ test('both providers route substantial work to implementers before editing', t =
       const primary = join(out, folder, 'skills/rugby-mode')
       const skill = read(join(primary, 'SKILL.md'))
       assert.match(skill, /Before the first edit[^.]*\[delegation\]\(references\/delegation\.md\)/, folder)
+      const delivery = read(join(primary, 'references/delivery.md'))
+      assert.match(delivery, /Keep Git hooks enabled by default for commits and pushes/)
+      assert.match(delivery, /explicit user request for that specific operation/)
+      assert.doesNotMatch(read(join(primary, 'references/code-quality.md')), /primary owns comment corrections/i)
       const delegation = read(join(primary, 'references/delegation.md'))
+      assert.match(delegation, /same implementer/)
+      assert.match(delegation, /confirm the worker has stopped/)
+      assert.match(delegation, /read-only reviewer to recheck/)
       for (const term of ['Dispatch the native Rugby implementer', 'substantial', 'zero launches', 'parallel', 'report why']) {
         assert.ok(delegation.includes(term), folder + ' missing ' + term)
       }

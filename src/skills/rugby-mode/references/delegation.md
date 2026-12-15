@@ -8,7 +8,7 @@ Read current host and project preferences before dispatch. Honor delegation, rev
 
 ## Choose the implementer
 
-Keep small isolated corrections with the primary by default. Investigation, planning and findings-only review never authorize an implementer.
+Keep small isolated tasks with the primary by default. Corrections within an existing assignment stay with its implementer regardless of size. Investigation, planning and findings-only review never authorize an implementer.
 
 Dispatch the native Rugby implementer listed under Native roles for substantial authorized work whenever permitted and safely bounded. Examples include a new workflow, a change spanning consumers and persistence, or a refactor with multiple behavior checks. Assess the whole request before splitting it into steps. One cohesive area is enough. Do not wait for the user to request a worker or count a reviewer as the implementer.
 
@@ -32,7 +32,15 @@ For implementation, test the integrated candidate before review. For medium, sub
 
 Supply the original request and exact candidate without steering conclusions. Exclude unrelated files and secrets. Record the base and a content digest or snapshot covering staged, unstaged and relevant untracked files, including deletions. Have the reviewer independently confirm the same state. Check the provider, role and returned identity. Discard stale evidence and resend the actual change. A matching branch or commit alone cannot prove local changes were reviewed.
 
-Reproduce disputed findings in isolation. Seek another opinion only when useful and permitted. For review, investigation or proposals alone, report findings and stop. Leave files, index and HEAD unchanged. Only when implementation is authorized may the primary fix confirmed in-scope defects. Recheck those fixes, broadening review only when other evidence changed.
+Reproduce disputed findings in isolation. Seek another opinion only when useful and permitted. For review, investigation or proposals alone, report findings and stop. Leave files, index and HEAD unchanged.
+
+## Route corrections
+
+For authorized implementation, the primary validates findings and returns confirmed defects and comment cleanup to the same implementer for each assigned area. Include the affected locations, evidence and expected checks. The implementer corrects the change, reruns affected tests and returns the updated snapshot.
+
+The primary edits directly only on solo work or when the assigned implementer is unavailable. Before taking over, confirm the worker has stopped, inspect partial changes, preserve unrelated work and explain the transfer. A timeout alone does not establish unavailability.
+
+The primary integrates and verifies the corrections, then asks the read-only reviewer to recheck the original findings against the updated snapshot. Broaden review only when other evidence changed. Apply the review fallback rules if needed.
 
 ## Workspace checks
 

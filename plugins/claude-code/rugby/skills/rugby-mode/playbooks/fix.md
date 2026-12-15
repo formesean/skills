@@ -17,6 +17,6 @@ Before editing, the primary applies [delegation](../references/delegation.md) to
 - Rerun the original case under comparable conditions. Check neighboring behavior, including a case that should remain unchanged. Retain a regression test where practical.
 - If the failure persists, use the evidence to revise the hypothesis. Change approach when useful. Stop attempts that add no information.
 
-Workers return the changed state and checks. The primary owns [integrated verification](../references/verification.md), resolves confirmed defects and arranges targeted rechecks.
+For follow-up findings, keep corrections with the [assigned implementer](../references/delegation.md). Workers return the changed state and checks. The primary owns [integrated verification](../references/verification.md) and arranges targeted rechecks.
 
 Apply the [comment policy](../references/code-quality.md) to each correction and return any exceptions. The primary repeats [delivery checks](../references/delivery.md) on the integrated snapshot.
