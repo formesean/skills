@@ -8,7 +8,8 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES = {'debug', 'review', 'verify'}
-ROLE_TOOLS = {'reviewer': 'Read, Grep, Glob', 'verifier': 'Read, Grep, Glob, Bash'}
+ROLE_TOOLS = {'pr-reviewer': 'Read, Grep, Glob, Bash, Edit, Write',
+              'reviewer': 'Read, Grep, Glob', 'verifier': 'Read, Grep, Glob, Bash'}
 
 
 def frontmatter(path):

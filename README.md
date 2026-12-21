@@ -73,6 +73,16 @@ Run `npm run package` to test, rebuild and verify both ZIPs and write `dist/SHA2
 
 [Architecture and release steps](docs/ARCHITECTURE.md) · [Provider compatibility](docs/COMPATIBILITY.md) · [MIT license](LICENSE)
 
+## GitHub PR reviewer
+
+Use the standalone `pr-reviewer` agent from the target checkout with GitHub CLI (`gh`) authenticated to the PR host. The agent uses your active login and respects local account rules. No custom wrapper is required. Copy [the Codex role](.codex/agents/pr-reviewer.toml) to `~/.codex/agents/` or [the Claude Code role](agents/pr-reviewer.md) to `~/.claude/agents/` and start a new session. These roles are separate from the Rugby plugin.
+
+**Task prompt** — “Use pr-reviewer on https://github.com/OWNER/REPO/pull/123.” Add “preview only” to prevent writes.
+
+- If assigned, the agent verifies feedback, fixes valid issues, runs checks, commits and pushes only the PR branch (excluding tags and submodule pushes) with local hooks disabled for those commands, then resolves verified threads. It uploads changed Git LFS objects to the source remote before pushing. Assignment takes precedence. Applied migrations get a corrective migration. Only confirmed unapplied migrations are edited directly. Unknown history leaves the original untouched.
+- If requested directly or through a verified team, the agent posts [P0] through [P3] inline comments to the PR’s base repository under your GitHub login. It skips duplicates and sends no review when there are no findings.
+- With neither role or an uncertain identity, it makes no changes. This runs on request, without background monitoring.
+
 ## Delivery checks and compatibility
 
 The bundled [staged check](src/skills/rugby-mode/scripts/check-staged.mjs) runs the trusted devkit checker, reports the checked base and tree, and fails if either moves during the check. It never creates a commit or installs a Git hook. The reviewer flags unnecessary comments without editing. The assigned implementer fixes confirmed findings and reruns tests. The primary verifies the corrected snapshot and handles cleanup on solo tasks or after a safe takeover. Git hooks run by default. Skipping one requires an explicit request for that operation. The [delivery procedure](src/skills/rugby-mode/references/delivery.md) covers the staged ai-devkit checker, manual coverage and optional installations. A required checker failure blocks committing. Reviewers report comment coverage and the candidate they inspected.
