@@ -79,6 +79,7 @@ def validate(root=ROOT):
         assert fields['description'] == cfg['description']
         assert body.strip() == cfg['developer_instructions'].strip(), 'role drift'
         assert fields['tools'] == tools, f'{name}: Claude tool permissions drift'
+    assert (root / 'docs/pr-reviewer.md').is_file(), 'PR reviewer reference missing'
     cases = json.loads((root / 'evals/cases.json').read_text(encoding='utf-8'))
     assert all(case['skill'] is None or case['skill'] in NAMES for case in cases), 'unknown evaluation skill'
     print(json.dumps({'status': 'PASS', 'skills': sizes, 'total_skill_bytes': sum(x['bytes'] for x in sizes.values())}, indent=2))
